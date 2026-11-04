@@ -2,7 +2,7 @@
 
 Advent of Code solutions (and data). All in python, so far...
 
-This readme is a quick reference index for similar problems, interesting concepts, or examples of particular coding approaches or functions that I'll want to find again (and maybe reuse). Needs an update to cater for 5 more years of AoC!
+This readme is a quick reference index for similar problems, interesting concepts, or examples of particular coding approaches or functions that I'll want to find again (and maybe reuse). Really needs an update to cater for 5 more years of AoC!
 
 Bitwise Operations:
 *   Ones' rather than Two's complement: https://github.com/gcp825/advent_of_code/blob/main/2015/python/07.py
