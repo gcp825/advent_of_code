@@ -16,11 +16,6 @@ def prioritise_moves(moves, distances):
     return list(sorted(moves, key=lambda m: distances['r'][m], reverse=True))
 
 
-def choose_next_move(location, moves, distances):
-
-    return sorted((distances[location][m], m) for m in set(moves))[-1][1]
-
-
 def main(filepath):
 
     distances = calculate_distances('roygbv')
