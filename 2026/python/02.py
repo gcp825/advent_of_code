@@ -13,13 +13,7 @@ def calculate_distances(waypoints):
 
 def prioritise_moves(moves, distances):
 
-    new_moves, remaining_moves = [] + moves[:1], [] + moves[1:]
-
-    while remaining_moves:
-        new_moves += [choose_next_move(new_moves[-1], remaining_moves, distances)]
-        remaining_moves.remove(new_moves[-1])
-
-    return new_moves
+    return list(sorted(moves, key=lambda m: distances['r'][m], reverse=True))
 
 
 def choose_next_move(location, moves, distances):
