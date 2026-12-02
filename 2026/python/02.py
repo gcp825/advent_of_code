@@ -11,18 +11,13 @@ def calculate_distances(waypoints):
     return distances
 
 
-def prioritise_moves(moves, distances):
-
-    return list(sorted(moves, key=lambda m: distances['r'][m], reverse=True))
-
-
 def main(filepath):
 
     distances = calculate_distances('roygbv')
     moves = list('r' + open(filepath).read().strip('\n'))
-    prioritised_moves = prioritise_moves(moves, distances)
+    sorted_moves = list(sorted(moves, key=lambda m: distances['r'][m], reverse=True))
 
-    return tuple(sum(distances[a][b] for a,b in zip(m, m[1:])) for m in (moves, prioritised_moves))
+    return tuple(sum(distances[a][b] for a,b in zip(m, m[1:])) for m in (moves, sorted_moves))
 
 
 print(main('02.txt'))
