@@ -4,7 +4,7 @@ def get_min_instruction_length(instr):
 
         padded_chunks = [instr[n:n+chunk_size].ljust(chunk_size, '?') for n in range(0,len(instr),chunk_size)]
 
-        if all(0 <= len({chunk[i] for chunk in padded_chunks} - {'?'}) <= 1 for i in (range(chunk_size))):
+        if all(len({chunk[i] for chunk in padded_chunks} - {'?'}) <= 1 for i in (range(chunk_size))):
             return chunk_size
 
     return len(instr)
