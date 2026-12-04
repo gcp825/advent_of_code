@@ -6,7 +6,7 @@ def get_min_instruction_length(instr):
         possible = True
 
         for i in (range(chunk_size)):
-            if len({chunk[i] for chunk in padded_chunks if chunk[i] != '?'}) > 1:
+            if len({chunk[i] for chunk in padded_chunks} - {'?'}) > 1:
                 possible = False
                 break
 
