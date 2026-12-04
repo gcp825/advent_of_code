@@ -1,4 +1,4 @@
-def get_min_instruction_length(instr):
+def min_instruction_length(instr):
 
     for chunk_size in range(1, len(instr)):
 
@@ -14,7 +14,7 @@ def main(filepath):
 
     instructions = [instr := open(filepath).read().split('\n'), [''.join(instr)]]
 
-    return tuple(sum(get_min_instruction_length(i) for i in instr) for instr in instructions)
+    return tuple(sum(min_instruction_length(i) for i in instr) for instr in instructions)
 
 
 print(main('04.txt'))
