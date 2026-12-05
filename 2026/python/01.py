@@ -3,7 +3,7 @@ from functools import reduce
 
 def parse_input(filepath):
 
-    return [int(x) for x in open(filepath).read().split('\n')]
+    return map(int,open(filepath).read().split('\n'))
 
 
 def multiply_slice(iterable, n):
