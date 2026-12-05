@@ -14,10 +14,10 @@ def bfs(buttons, limit):
 
     queue, seen, presses = {str(0)}, {str(0)}, 0
 
-    while queue and (not limit or presses < limit):
+    while queue and (limit == 0 or presses < limit):
 
-        new_queue = {d for display in queue for op, nums in buttons for d in [op(display, nums)] if len(d) <= 4} - seen
-        queue, seen, presses = (new_queue, seen | new_queue, presses + 1)
+        queue = {d for display in queue for op, nums in buttons for d in [op(display, nums)] if len(d) <= 4} - seen
+        seen, presses = (seen | queue, presses + 1)
 
     return sum(map(int,seen))
 
