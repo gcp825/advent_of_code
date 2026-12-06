@@ -1,10 +1,10 @@
 from itertools import groupby
 
-def parse_input(f):
+def parse_input(filepath):
     ''' Reformat input to a dict that for each light (the key) holds a set of all adjacent/linked lights'''
 
-    nums = [list(map(int,''.join(c if c.isdigit() else ' ' for c in x).split())) for x in open(f).read().split('\n')]
-    conns = {pair for a,*attached in nums for b in attached for pair in ((a,b),(b,a))}
+    numbers = [list(map(int,line.translate({44:' ', 45:' '}).split())) for line in open(filepath).read().split('\n')]
+    conns = {pair for a,*attached in numbers for b in attached for pair in ((a,b),(b,a))}
 
     return {key: {v for _,v in grp} for key, grp in groupby(sorted(list(conns)), key=lambda x: x[0])}
 
