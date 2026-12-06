@@ -4,9 +4,9 @@ def parse_input(filepath):
     ''' Reformat input to a dict that for each light (the key) holds a set of all adjacent/linked lights'''
 
     numbers = [list(map(int,line.translate({44:' ', 45:' '}).split())) for line in open(filepath).read().split('\n')]
-    conns = {pair for a,*attached in numbers for b in attached for pair in ((a,b),(b,a))}
+    connected = {pair for a,*attached in numbers for b in attached for pair in ((a,b),(b,a))}
 
-    return {key: {v for _,v in grp} for key, grp in groupby(sorted(list(conns)), key=lambda x: x[0])}
+    return {key: {v for _,v in grp} for key, grp in groupby(sorted(list(connected)), key=lambda x: x[0])}
 
 
 def get_arbitrary_corner(lights): return [k for k,v in lights.items() if len(v) == 2][0]
