@@ -44,13 +44,14 @@ def untangle(lights, anchors={1:(47,30), 2:(29,59), 3:(56,35)}):
     Flip + rotate those sets of coordinates to create 8 different states/orientations and fix light 1 to the desired location in each.
     Check which of the 8 states has all 3 anchor lights in the correct place, then return the location of light 2026 from that state.
     '''
+    edge_length = int(len(lights) ** 0.5)
     coords = {get_arbitrary_corner(lights): (0,0)}
 
     edge_lights = {k: [v for v in vals if len(lights[v]) < 4] for k,vals in lights.items() if len(vals) < 4}
-    for row in range(1, int(len(lights) ** 0.5)):
+    for row in range(1, edge_length):
         coords[[v for v in edge_lights[list(coords.keys())[-1]] if v not in coords.keys()][0]] = (row,0)
 
-    for col in range(1, int(len(lights) ** 0.5)):
+    for col in range(1, edge_length):
         for light,row in [(l,y) for l,(y,x) in coords.items() if x == col-1]:
             coords[[v for v in lights[light] if v not in coords.keys()][0]] = (row,col)
 
