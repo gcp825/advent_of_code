@@ -54,9 +54,9 @@ def untangle(lights, anchors={1:(47,30), 2:(29,59), 3:(56,35)}):
         for light,row in [(l,y) for l,(y,x) in coords.items() if x == col-1]:
             coords[[v for v in lights[light] if v not in coords.keys()][0]] = (row,col)
 
-    states = [offset(rotate(flip(coords,enabled),rotations),anchors) for enabled in (0,1) for rotations in range(3)]
+    orientations = [offset(rotate(flip(coords,enabled),rotations),anchors) for enabled in (0,1) for rotations in range(3)]
 
-    return [d for d in states if sorted(d[k] for k in anchors.keys()) == sorted(anchors.values())][0][2026]
+    return [d for d in orientations if sorted(d[k] for k in anchors.keys()) == sorted(anchors.values())][0][2026]
 
 
 def main(filepath):
