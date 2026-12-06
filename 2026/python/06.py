@@ -1,11 +1,8 @@
-# Would like to tidy this up, but I've done so much bug-fixing this morning I'm not in the mood right now!
-
 from itertools import groupby
 
 def parse_input(filepath):
-    '''
-    Reformat input to a dictionary that for each light (the key) holds a set of all adjacent/linked lights
-    '''
+    ''' Reformat input to a dict that for each light (the key) holds a set of all adjacent/linked lights'''
+
     raw = [(x,y.split(',')) for line in open(filepath).read().split('\n') for x,y in [tuple(line.split('-'))]]
     conns = {(int(x), int(z)) for x,y in raw for z in y} | {(int(z), int(x)) for x,y in raw for z in y}
 
@@ -14,22 +11,21 @@ def parse_input(filepath):
 
 def get_arbitrary_corner(lights): return [k for k,v in lights.items() if len(v) == 2][0]
 
-def rotate(coords): return {k: (-x,y) for k,(y,x) in coords.items()}
+def rotate(coords, n=1): return coords if n % 4 == 0 else rotate({k: (-x,y) for k,(y,x) in coords.items()}, (n % 4)-1)
 
-def flip(coords): return {k: (-x,-y) for k,(y,x) in coords.items()}
+def flip(coords, enabled=True): return {k: (-x,-y) for k,(y,x) in coords.items()} if enabled else coords
 
 
-def apply_offset(coords, target, target_location):
+def offset(coords, anchors):
 
-    row_offset, col_offset = tuple(target_location[n] - coords[target][n] for n in (0,1))
+    y_offset, x_offset = tuple(anchors[min(anchors.keys())][n] - coords[min(anchors.keys())][n] for n in (0,1))
 
-    return {k: (y+row_offset, x+col_offset) for k,(y,x) in coords.items()}
+    return {k: (y + y_offset, x + x_offset) for k,(y,x) in coords.items()}
 
 
 def flood(lights):
-    '''
-    Part 1: Start with a frontier of all edge lights + expand by flood-filling adjacent lights until only one remains
-    '''
+    ''' Part 1: Start with a frontier of all edge lights + flood-fill adjacent lights until only one remains'''
+
     frontier = {k for k,v in lights.items() if len(v) < 4}
     remainder = set(lights.keys()) - frontier
 
@@ -41,17 +37,16 @@ def flood(lights):
     return remainder.pop()
 
 
-def untangle(lights):
+def untangle(lights, anchors={1:(47,30), 2:(29,59), 3:(56,35)}):
     '''
     Part 2: Select a corner light, assume it is top left, and work down through the lights, assigning coords to the left edge.
     Then work across from the left edge, assigning coords to each subsequent column until all lights have coords allocated.
-    Flip and rotate those sets of coordinates to create 8 different orientations and then fix light 1 to the desired location.
-    Check which of the 8 orientations have lights 2 and 3 in the correct place, and then return the location of light 2026.
+    Flip + rotate those sets of coordinates to create 8 different states/orientations and fix light 1 to the desired location in each.
+    Check which of the 8 states has all 3 anchor lights in the correct place, then return the location of light 2026 from that state.
     '''
-    orientations, target_alignment = [], [(47,30),(29,59),(56,35)]
     coords = {get_arbitrary_corner(lights): (0,0)}
 
-    edge_lights = {k: [v for v in vals if len(lights[v]) < 4] for k,vals in lights.items() if len(vals) <= 3}
+    edge_lights = {k: [v for v in vals if len(lights[v]) < 4] for k,vals in lights.items() if len(vals) < 4}
     for row in range(1, int(len(lights) ** 0.5)):
         coords[[v for v in edge_lights[list(coords.keys())[-1]] if v not in coords.keys()][0]] = (row,0)
 
@@ -59,13 +54,9 @@ def untangle(lights):
         for light,row in [(l,y) for l,(y,x) in coords.items() if x == col-1]:
             coords[[v for v in lights[light] if v not in coords.keys()][0]] = (row,col)
 
-    for _ in range(2):
-        for _ in range(4):
-            coords = rotate(coords)
-            orientations += [apply_offset(coords,1,target_alignment[0])]
-        coords = flip(coords)
+    states = [offset(rotate(flip(coords,enabled),rotations),anchors) for enabled in (0,1) for rotations in range(3)]
 
-    return [d for d in orientations if [d[2],d[3]] == target_alignment[-2:]][0][2026]
+    return [d for d in states if sorted(d[k] for k in anchors.keys()) == sorted(anchors.values())][0][2026]
 
 
 def main(filepath):
