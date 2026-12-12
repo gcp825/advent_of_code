@@ -37,8 +37,8 @@ def merge_ranges(ranges):
 
 def run_forwards(instructions, acc):
 
-    for a, b, cond, c in instructions:
-        if not cond or (cond == '>' and acc > c) or (cond == '<' and acc < c):
+    for a, b, condition, c in instructions:
+        if not condition or (condition == '>' and acc > c) or (condition == '<' and acc < c):
             acc = adjust(acc,a,b,'>')
 
     return acc
